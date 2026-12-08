@@ -1,0 +1,16 @@
+@page "/Grid/Customer"
+@inherits BaseWeb<Customer>
+
+@rendermode InteractiveServer
+
+<h3>CustomerGrid</h3>
+
+<USS_Grid @bind-Values="Datas" 
+          IsAction="true" 
+          IdVisible="false"
+          OnAdd="@( x => { Add(); })" 
+          OnCancel="@( (BaseGridModel<Customer> x) => { Cancel(x); })"
+          OnEdit="@( (BaseGridModel<Customer> x) => { Edit(x); })"
+          OnSave="@( (BaseGridModel<Customer> x) => { Save(x); })"
+          OnDelete="@( (BaseGridModel<Customer> x) => { Delete(x); })"
+          OnDeleteClose="@( ( string x)=>{ OnDeleteClose(x);})" />

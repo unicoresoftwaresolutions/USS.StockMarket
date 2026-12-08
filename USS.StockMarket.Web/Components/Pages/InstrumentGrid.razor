@@ -1,0 +1,16 @@
+@page "/Grid/Instrument"
+@inherits BaseWeb<Instrument>
+
+@rendermode InteractiveServer
+
+<h3>InstrumentGrid</h3>
+
+<USS_Grid @bind-Values="Datas" 
+          IsAction="true" 
+          IdVisible="false"
+          OnAdd="@( x => { Add(); })" 
+          OnCancel="@( (BaseGridModel<Instrument> x) => { Cancel(x); })"
+          OnEdit="@( (BaseGridModel<Instrument> x) => { Edit(x); })"
+          OnSave="@( (BaseGridModel<Instrument> x) => { Save(x); })"
+          OnDelete="@( (BaseGridModel<Instrument> x) => { Delete(x); })"
+          OnDeleteClose="@( ( string x)=>{ OnDeleteClose(x);})" />

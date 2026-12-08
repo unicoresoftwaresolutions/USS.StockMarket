@@ -1,0 +1,16 @@
+@page "/Grid/Exchange"
+@inherits BaseWeb<Exchange>
+
+@rendermode InteractiveServer
+
+<h3>ExchangeGrid</h3>
+
+<USS_Grid @bind-Values="Datas" 
+          IsAction="true" 
+          IdVisible="false"
+          OnAdd="@( x => { Add(); })" 
+          OnCancel="@( (BaseGridModel<Exchange> x) => { Cancel(x); })"
+          OnEdit="@( (BaseGridModel<Exchange> x) => { Edit(x); })"
+          OnSave="@( (BaseGridModel<Exchange> x) => { Save(x); })"
+          OnDelete="@( (BaseGridModel<Exchange> x) => { Delete(x); })"
+          OnDeleteClose="@( ( string x)=>{ OnDeleteClose(x);})" />

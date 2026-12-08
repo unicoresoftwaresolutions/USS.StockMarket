@@ -1,0 +1,16 @@
+@page "/Grid/StockDetail"
+@inherits BaseWeb<StockDetail>
+
+@rendermode InteractiveServer
+
+<h3>StockDetailGrid</h3>
+
+<USS_Grid @bind-Values="Datas" 
+          IsAction="true" 
+          IdVisible="false"
+          OnAdd="@( x => { Add(); })" 
+          OnCancel="@( (BaseGridModel<StockDetail> x) => { Cancel(x); })"
+          OnEdit="@( (BaseGridModel<StockDetail> x) => { Edit(x); })"
+          OnSave="@( (BaseGridModel<StockDetail> x) => { Save(x); })"
+          OnDelete="@( (BaseGridModel<StockDetail> x) => { Delete(x); })"
+          OnDeleteClose="@( ( string x)=>{ OnDeleteClose(x);})" />

@@ -12,7 +12,25 @@ namespace USS.StockMarket.ApiService
         public static void AddServiceDI(this IServiceCollection services)
         {
 
-
+            
+            services.AddScoped<ICustomerData, CustomerData>();
+            services.AddScoped<ICustomerBusiness, CustomerBusiness>();
+            
+            services.AddScoped<IExchangeData, ExchangeData>();
+            services.AddScoped<IExchangeBusiness, ExchangeBusiness>();
+            
+            services.AddScoped<IInstrumentData, InstrumentData>();
+            services.AddScoped<IInstrumentBusiness, InstrumentBusiness>();
+            
+            services.AddScoped<IStockData, StockData>();
+            services.AddScoped<IStockBusiness, StockBusiness>();
+            
+            services.AddScoped<IStockDetailData, StockDetailData>();
+            services.AddScoped<IStockDetailBusiness, StockDetailBusiness>();
+            
+            services.AddScoped<IStockMasterData, StockMasterData>();
+            services.AddScoped<IStockMasterBusiness, StockMasterBusiness>();
+            
         }
     }
 }
