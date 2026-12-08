@@ -1,5 +1,7 @@
 
+using System.Net.Http.Json;
 using USS.Base.Service;
+using USS.StockMarket.GrowwAppModel;
 using USS.StockMarket.Model;
 
 namespace USS.StockMarket.Service
@@ -10,6 +12,11 @@ namespace USS.StockMarket.Service
         public StockService(MainHTTPClient http): base(http.client)
         {
             _http = http;
+        }
+        public async Task<UserDetail> GetUserDetail()
+        {
+            var response = await _http.client.GetFromJsonAsync<UserDetail>("Stock/UserDetail");
+            return response;
         }
     }
 }

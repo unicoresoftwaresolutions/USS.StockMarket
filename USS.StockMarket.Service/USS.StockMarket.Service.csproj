@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\USS.StockMarket.GrowwAppModel\USS.StockMarket.GrowwAppModel.csproj" />
     <ProjectReference Include="..\USS.StockMarket.Model\USS.StockMarket.Model.csproj" />
   </ItemGroup>
 
