@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="UnicoreSoftwareSolutions.Base.Web" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\USS.StockMarket.ServiceDefaults\USS.StockMarket.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\USS.StockMarket.Service\USS.StockMarket.Service.csproj" />
+  </ItemGroup>
+
+</Project>
