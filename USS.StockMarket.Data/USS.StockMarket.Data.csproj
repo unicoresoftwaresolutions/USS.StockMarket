@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\USS.StockMarket.Data.Interface\USS.StockMarket.Data.Interface.csproj" />
+    <ProjectReference Include="..\USS.StockMarket.GrowwApp\USS.StockMarket.GrowwApp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

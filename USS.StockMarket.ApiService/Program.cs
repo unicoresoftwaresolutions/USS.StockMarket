@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using System.Net.Http.Headers;
 using System.Text.Json.Serialization;
 using USS.StockMarket.ApiService;
 using USS.StockMarket.Business;
 using USS.StockMarket.Business.Interface;
 using USS.StockMarket.Data;
 using USS.StockMarket.Data.Interface;
+using USS.StockMarket.GrowwApp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +33,15 @@ builder.Services.AddDbContext<MainDBContext>(option =>
 });
 
 builder.Services.AddServiceDI();
-
+builder.Services.AddSingleton<User>();
+builder.Services.AddHttpClient<GrowwHTTPClient>(client =>
+{
+    client.BaseAddress = new("https://api.groww.in/v1/");
+    client.DefaultRequestHeaders.Accept.Clear();
+    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+    client.DefaultRequestHeaders.Add("Authorization", $" Bearer {builder.Configuration["Groww:AccessToken"]}");
+    client.DefaultRequestHeaders.Add("X-API-VERSION", "1.0");
+});
 
 var app = builder.Build();
 

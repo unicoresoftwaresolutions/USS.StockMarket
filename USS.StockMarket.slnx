@@ -6,6 +6,8 @@
   <Folder Name="/Library/">
     <Project Path="USS.StockMarket.Business/USS.StockMarket.Business.csproj" Id="ce920532-7b24-47ec-bcbe-7ba1999b3871" />
     <Project Path="USS.StockMarket.Data/USS.StockMarket.Data.csproj" Id="b052c98d-eaf4-4c6c-b28f-524f208dd625" />
+    <Project Path="USS.StockMarket.GrowwApp/USS.StockMarket.GrowwApp.csproj" Id="cb761e9a-94b4-49cb-a05f-6f8b7c3c271a" />
+    <Project Path="USS.StockMarket.GrowwAppModel/USS.StockMarket.GrowwAppModel.csproj" Id="9289497d-6f95-407b-af39-5bc27cb14fb0" />
     <Project Path="USS.StockMarket.Model/USS.StockMarket.Model.csproj" Id="a83a7f19-2015-40ab-aaaa-29826048d4b5" />
     <Project Path="USS.StockMarket.Service/USS.StockMarket.Service.csproj" Id="48ab7a89-30ce-4173-9664-ebf656730f88" />
     <Project Path="USS.StockMarket.ServiceDefaults/USS.StockMarket.ServiceDefaults.csproj" />
