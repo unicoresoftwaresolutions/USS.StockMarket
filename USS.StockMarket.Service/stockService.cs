@@ -18,5 +18,11 @@ namespace USS.StockMarket.Service
             var response = await _http.client.GetFromJsonAsync<UserDetail>("Stock/UserDetail");
             return response;
         }
+
+        public async Task<UserMargin> GetUserMargin()
+        {
+            var response = await _http.client.GetFromJsonAsync<UserMargin>("Stock/UserMargin");
+            return response;
+        }
     }
 }

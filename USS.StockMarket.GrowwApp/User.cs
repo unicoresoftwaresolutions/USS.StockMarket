@@ -17,5 +17,10 @@ namespace USS.StockMarket.GrowwApp
             var response = await client.GetAsync<UserDetail>("user/detail");
             return response;
         }
+        public async Task<UserMargin> GetMargin()
+        {
+            var response = await client.GetAsync<UserMargin>("margins/detail/user");
+            return response;
+        }
     }
 }

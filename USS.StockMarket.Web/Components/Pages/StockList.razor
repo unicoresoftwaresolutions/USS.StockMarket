@@ -1,0 +1,55 @@
+﻿@inject StockMasterService StockService
+
+<div class="card">
+    <div class="card-header">
+        Stocks
+    </div>
+    <div class="card-body">
+        <input type="number" @bind="config.MaxStockPrice" />
+        @if (lstStock != null && lstStock.Count > 0)
+        {
+            <div style="max-height: 250px; overflow-y: auto;">
+                <table class="table table-striped table-bordered table-hover mb-0">
+                    <thead style="position: sticky; top: 0; z-index: 1; background-color: white;">
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var stock in lstStock)
+                        {
+                            <tr>
+                                <td>@stock.trading_symbol</td>
+                                <td>@stock.name</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p>No stocks available.</p>
+        }
+    </div>
+    <div class="card-footer">
+        <button type="button" class="btn btn-primary">Update LTP</button>
+    </div>
+</div>
+@code {
+    [CascadingParameter]
+    public SMConfig config { get; set; }
+    public List<StockMaster> lstStock { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        lstStock = await StockService.AllAsync();
+    } 
+
+    public void UpdateLTP()
+    {
+        
+    }
+}
