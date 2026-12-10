@@ -36,5 +36,11 @@ namespace USS.StockMarket.Service
             var response = await _http.client.GetFromJsonAsync<Quote>($"StockMaster/GetQuote/{exchange}/{trading_symbol}");
             return response;
         }
+
+        public async Task<List<StockMaster>> Search(string searchText)
+        {
+            var response = await _http.client.GetFromJsonAsync<List<StockMaster>>($"StockMaster/Search/{searchText}");
+            return response;
+        }   
     }
 }

@@ -13,9 +13,10 @@ namespace USS.StockMarket.ApiService.Controllers
     {
         readonly User user;
         readonly LiveData liveData;
-
+        readonly IStockMasterBusiness business;
         public StockMasterController(IStockMasterBusiness business, User user, LiveData liveData) : base(business)
         {
+            this.business = business;
             this.user = user;
             this.liveData = liveData;
         }
@@ -39,6 +40,13 @@ namespace USS.StockMarket.ApiService.Controllers
         {
             var response = await liveData.GetQuote(exchange, trading_symbol);
             return Ok(response);
+        }
+
+        [HttpGet("Search/{searchText}")]
+        public async Task<List<StockMaster>> Search(string searchText)
+        {
+            var response = business.Search(searchText);
+            return response;
         }
 
     }

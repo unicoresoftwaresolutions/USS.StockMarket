@@ -8,9 +8,15 @@ namespace USS.StockMarket.Business
 {
     public class StockMasterBusiness : BaseBusiness<StockMaster>, IStockMasterBusiness
     {
+        readonly IStockMasterData _data;
         public StockMasterBusiness(IStockMasterData data) : base(data)
         {
+            _data = data;
+        }
 
+        public List<StockMaster> Search(string searchText)
+        {
+            return _data.Search(searchText);
         }
     }
 }
