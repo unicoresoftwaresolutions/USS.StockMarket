@@ -5,59 +5,8 @@
 
 <PageTitle>Home</PageTitle>
 
-<CascadingValue Value="@config" >
-    <div class="container-fluid p-2 bg-primary text-white text-center">
-        <h1>Unicore Software Solutions</h1>
-        <p>
-            USS - Stock Market
-        </p>
-    </div>
-    
-    <div class="container mt-3">
-        <ul class="nav nav-tabs" role="tablist">
-            <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" href="#Settings">Settings</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#Stocks">Stocks</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#Orders">Orders</a>
-            </li>
-        </ul>
-
-        <!-- Tab panes -->
-        <div class="tab-content">
-            <div id="Settings" class="container tab-pane active">
-                <br>
-                <h3>Settings</h3>
-               <SMSettings />
-            </div>
-            <div id="Stocks" class="container tab-pane fade">
-                <br>
-                <h3>Stocks</h3>
-                <StockList />
-            </div>
-            <div id="Orders" class="container tab-pane fade">
-                <br>
-                <h3>Orders</h3>
-                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-</CascadingValue>
-
+<StockList />
 
 @code{
-    public SMConfig config { get; set; } = new SMConfig();
 
-    protected override async Task OnInitializedAsync()
-    {
-        
-    }
 }

@@ -10,14 +10,7 @@ namespace USS.StockMarket.Service
     {
         public List<StockMaster> lstStock 
         {
-            get
-            {
-                if(field == null)
-                {
-                    field = AllAsync().Result;
-                }
-                return field;
-            }
+            get;
             set; 
         }
         private readonly MainHTTPClient _http;
