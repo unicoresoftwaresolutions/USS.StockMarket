@@ -1,0 +1,48 @@
+﻿@using USS.StockMarket.GrowwAppModel
+@inject StockMasterService stockMasterService
+
+<div class="card mt-3">
+    <div class="card-header">
+        @SelectedStock.trading_symbol - @SelectedStock.name
+    </div>
+    <div class="card-body">
+        @if (quoteNSE == null && quoteBSE == null)
+        {
+            <p>Loading quotes...</p>
+        }
+        else if (quoteNSE == null)
+        {
+            <p>Quote (NSE): Not available</p>
+        }
+        else if (quoteBSE == null)
+        {
+            <p>Quote (BSE): Not available</p>
+        }
+        else
+        {
+            <p>Quote (NSE): @quoteNSE.last_price</p>
+            <p>Quote (BSE): @quoteBSE.last_price</p>
+        }
+
+    </div>
+    <div class="card-footer">
+        <button type="button" class="btn btn-success">Buy</button>
+        <button type="button" class="btn btn-danger">Sell</button>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public StockMaster SelectedStock { get; set; }
+    public Quote quoteNSE { get; set; }
+    public Quote quoteBSE { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (SelectedStock != null)
+        {
+            quoteNSE = await stockMasterService.GetQuote("NSE", SelectedStock.trading_symbol);
+            quoteBSE = await stockMasterService.GetQuote("BSE", SelectedStock.trading_symbol);
+        }
+    }
+}

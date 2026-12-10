@@ -24,5 +24,12 @@ namespace USS.StockMarket.GrowwApp
             var responseBody = await response.Content.ReadAsStringAsync();
             return responseBody;
         }
+
+        public async Task<TRes> PostAsync<TReq,TRes>(string url, TReq data)
+        {
+            var response = await client.PostAsJsonAsync(url, data);
+            var responseBody = await response.Content.ReadFromJsonAsync<GrowwResponse<TRes>>();
+            return responseBody.payload;
+        }
     }
 }

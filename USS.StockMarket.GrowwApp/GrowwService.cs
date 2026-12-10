@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using USS.StockMarket.GrowwAppModel;
+
+namespace USS.StockMarket.GrowwApp
+{
+    public class GrowwService
+    {
+        GrowwHTTPClient client;
+        public GrowwService(GrowwHTTPClient client)
+        {
+            this.client = client;
+        }
+        public async Task<UserDetail> GetDetail()
+        {
+            var response = await client.GetAsync<UserDetail>("user/detail");
+            return response;
+        }
+        public async Task<UserMargin> GetMargin()
+        {
+            var response = await client.GetAsync<UserMargin>("margins/detail/user");
+            return response;
+        }
+        public string GetLTP(string stockSymbol)
+        {
+            var response = client.GetData($"live-data/ltp?segment=CASH&exchange_symbols={stockSymbol}").Result;
+            return response;
+        }
+        public async Task<Quote> GetQuote(string exchange, string trading_symbol)
+        {
+            var response = await client.GetAsync<Quote>($"live-data/quote?segment=CASH&exchange={exchange}&trading_symbol={trading_symbol}");
+            return response;
+        }
+        public async Task<OrderMarginResponse> GetOrderMargin(OrderMarginRequest request)
+        {
+            var response = await client.PostAsync<OrderMarginRequest, OrderMarginResponse>($"margins/detail/orders?segment=CASH",request);
+            return response;
+        }
+    }
+}

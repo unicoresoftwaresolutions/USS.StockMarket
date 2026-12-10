@@ -49,24 +49,14 @@
 
 @if(SelectedStock != null)
 {
-    <div class="card mt-3">
-        <div class="card-header">
-            @SelectedStock.trading_symbol - @SelectedStock.name
-        </div>
-        <div class="card-body">
-            ID : @SelectedStock.Id
-        </div>
-        <div class="card-footer">
-            <button type="button" class="btn btn-success">Buy</button>
-            <button type="button" class="btn btn-danger">Sell</button>
-        </div>
-    </div>
+    <StockDetailView SelectedStock="@SelectedStock" />
 }
 @code {
 
     public List<StockMaster> lstStock { get; set; } = new();
     public StockMaster SelectedStock { get; set; }
     public string SearchText { get; set; }
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -80,9 +70,10 @@
 
     } 
 
-    void OnStockSelected(StockMaster data)
+    async Task OnStockSelected(StockMaster data)
     {
         SelectedStock = data;
+        
     }
 
     async Task OnSearch()

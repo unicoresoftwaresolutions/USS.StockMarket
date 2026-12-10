@@ -1,0 +1,66 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using USS.StockMarket.GrowwApp;
+
+namespace USS.StockMarket.ApiService.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class GrowwController : ControllerBase
+    {
+        readonly GrowwService service;
+        public GrowwController(GrowwService service)
+        {
+            this.service = service;
+        }
+        [HttpGet("UserDetail")]
+        public async Task<IActionResult> GetUserDetail()
+        {
+            var response = await service.GetDetail();
+            return Ok(response);
+        }
+
+        [HttpGet("UserMargin")]
+        public async Task<IActionResult> GetUserMargin()
+        {
+            var response = await service.GetMargin();
+            return Ok(response);
+        }
+
+        [HttpGet("GetQuote/{exchange}/{trading_symbol}")]
+        public async Task<IActionResult> GetQuote(string exchange, string trading_symbol)
+        {
+            var response = await service.GetQuote(exchange, trading_symbol);
+            return Ok(response);
+        }
+
+        [HttpPost]
+        public string Post([FromBody] GrowwRequest request, GrowwHTTPClient httpclient)
+        {
+            if (request.type == "get")
+            {
+                var response = httpclient.client.GetAsync(request.req).Result;
+                var data = response.Content.ReadAsStringAsync().Result;
+                return data;
+            }
+            else if (request.type == "post")
+            {
+                var content = new StringContent(request.data, System.Text.Encoding.UTF8, "application/json");
+                var response = httpclient.client.PostAsync(request.req, content).Result;
+                var data = response.Content.ReadAsStringAsync().Result;
+                return data;
+            }
+            else
+            {
+                return $"Invalid request type: {request.type}";
+            }
+        }
+
+        public class GrowwRequest
+        {
+            public string req { get; set; }
+            public string data { get; set; }
+            public string type { get; set; }
+        }
+    }
+}
