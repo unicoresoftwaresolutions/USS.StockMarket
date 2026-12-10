@@ -1,4 +1,5 @@
 
+using Microsoft.EntityFrameworkCore;
 using USS.Base.Data;
 using USS.StockMarket.Data.Interface;
 using USS.StockMarket.Model;
@@ -13,9 +14,9 @@ namespace USS.StockMarket.Data
             this.dBContext = dBContext;
         }
 
-        public List<StockMaster> Search(string searchText)
+        public async Task<List<StockMaster>> Search(string searchText)
         {
-            return dBContext.StockMaster.Where(x=> x.name.Contains(searchText) || x.trading_symbol.Contains(searchText)).ToList();
+            return await dBContext.StockMaster.Where(x=> x.name.Contains(searchText) || x.trading_symbol.Contains(searchText)).ToListAsync();
         }
     }
 }

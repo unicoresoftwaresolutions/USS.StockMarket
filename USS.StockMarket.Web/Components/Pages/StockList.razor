@@ -5,7 +5,7 @@
     <div class="card-header">
         <div class="input-group mb-3">
             <span class="input-group-text">Stocks</span>
-            <input type="text" class="form-control" placeholder="Search">
+            <input type="text" class="form-control" @bind="SearchText" placeholder="Search">
             <button class="btn btn-success" type="submit" @onclick="OnSearch">Go</button>
         </div>
     </div>
@@ -87,7 +87,7 @@
 
     async Task OnSearch()
     {
-        lstStock = await stockMasterService.Search(SearchText);
+       lstStock = await stockMasterService.Search(SearchText);
     }
 
 }

@@ -6,6 +6,6 @@ namespace USS.StockMarket.Business.Interface
 {
     public interface IStockMasterBusiness : IBaseBusiness<StockMaster>
     {
-        List<StockMaster> Search(string searchText);
+        Task<List<StockMaster>> Search(string searchText);
     }
 }

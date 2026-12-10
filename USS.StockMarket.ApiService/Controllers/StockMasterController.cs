@@ -43,10 +43,10 @@ namespace USS.StockMarket.ApiService.Controllers
         }
 
         [HttpGet("Search/{searchText}")]
-        public async Task<List<StockMaster>> Search(string searchText)
+        public async Task<IActionResult> Search(string searchText)
         {
-            var response = business.Search(searchText);
-            return response;
+            var response = await business.Search(searchText);
+            return Ok(response);
         }
 
     }

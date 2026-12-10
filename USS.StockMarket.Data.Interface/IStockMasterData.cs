@@ -6,6 +6,6 @@ namespace USS.StockMarket.Data.Interface
 {
     public interface IStockMasterData : IBaseData<StockMaster>
     {
-        List<StockMaster> Search(string searchText); 
+        Task<List<StockMaster>> Search(string searchText); 
     }
 }

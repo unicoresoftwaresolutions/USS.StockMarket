@@ -14,9 +14,9 @@ namespace USS.StockMarket.Business
             _data = data;
         }
 
-        public List<StockMaster> Search(string searchText)
+        public async Task<List<StockMaster>> Search(string searchText)
         {
-            return _data.Search(searchText);
+            return await _data.Search(searchText);
         }
     }
 }
