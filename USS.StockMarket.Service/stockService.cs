@@ -13,16 +13,7 @@ namespace USS.StockMarket.Service
         {
             _http = http;
         }
-        public async Task<UserDetail> GetUserDetail()
-        {
-            var response = await _http.client.GetFromJsonAsync<UserDetail>("Stock/UserDetail");
-            return response;
-        }
 
-        public async Task<UserMargin> GetUserMargin()
-        {
-            var response = await _http.client.GetFromJsonAsync<UserMargin>("Stock/UserMargin");
-            return response;
-        }
+
     }
 }

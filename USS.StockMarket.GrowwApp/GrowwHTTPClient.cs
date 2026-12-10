@@ -1,5 +1,7 @@
 ﻿using System.Net.Http.Json;
 using System.Text.Json;
+using static System.Net.WebRequestMethods;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace USS.StockMarket.GrowwApp
 {
@@ -15,6 +17,12 @@ namespace USS.StockMarket.GrowwApp
         {
             var response = await client.GetFromJsonAsync<GrowwResponse<T>>(url);
             return response.payload;            
+        }
+        public async Task<string> GetData(string url)
+        {
+            using var response = await client.GetAsync(url);
+            var responseBody = await response.Content.ReadAsStringAsync();
+            return responseBody;
         }
     }
 }

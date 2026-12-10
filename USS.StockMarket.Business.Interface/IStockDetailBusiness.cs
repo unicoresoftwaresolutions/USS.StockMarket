@@ -6,6 +6,6 @@ namespace USS.StockMarket.Business.Interface
 {
     public interface IStockDetailBusiness : IBaseBusiness<StockDetail>
     {
-
+        Task<List<StockDetail>> UpdateLTP();
     }
 }

@@ -33,7 +33,9 @@ builder.Services.AddDbContext<MainDBContext>(option =>
 });
 
 builder.Services.AddServiceDI();
+
 builder.Services.AddSingleton<User>();
+builder.Services.AddSingleton<LiveData>();
 builder.Services.AddHttpClient<GrowwHTTPClient>(client =>
 {
     client.BaseAddress = new("https://api.groww.in/v1/");

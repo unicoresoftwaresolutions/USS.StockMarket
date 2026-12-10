@@ -1,4 +1,5 @@
-﻿@inject StockMasterService StockService
+﻿@inject StockMasterService stockMasterService
+
 
 <div class="card">
     <div class="card-header">
@@ -34,22 +35,21 @@
         }
     </div>
     <div class="card-footer">
-        <button type="button" class="btn btn-primary">Update LTP</button>
+        <button type="button" class="btn btn-success">Buy</button>
+        <button type="button" class="btn btn-danger">Sell</button>
     </div>
 </div>
 @code {
+    public bool IsDisabled { get; set; } = false;
     [CascadingParameter]
     public SMConfig config { get; set; }
-    public List<StockMaster> lstStock { get; set; }
-
+    public List<StockMaster> lstStock { get; set; } = new();
+    private static Timer aTimer;
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
-        lstStock = await StockService.AllAsync();
+        //lstStock = stockMasterService.lstStock;
     } 
 
-    public void UpdateLTP()
-    {
-        
-    }
+
 }
