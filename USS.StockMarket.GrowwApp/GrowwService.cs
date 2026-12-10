@@ -32,9 +32,9 @@ namespace USS.StockMarket.GrowwApp
             var response = await client.GetAsync<Quote>($"live-data/quote?segment=CASH&exchange={exchange}&trading_symbol={trading_symbol}");
             return response;
         }
-        public async Task<OrderMarginResponse> GetOrderMargin(OrderMarginRequest request)
+        public async Task<OrderMarginResponse> GetOrderMargin(List<OrderMarginRequest> requests)
         {
-            var response = await client.PostAsync<OrderMarginRequest, OrderMarginResponse>($"margins/detail/orders?segment=CASH",request);
+            var response = await client.PostAsync<List<OrderMarginRequest>, OrderMarginResponse>($"margins/detail/orders?segment=CASH", requests);
             return response;
         }
     }

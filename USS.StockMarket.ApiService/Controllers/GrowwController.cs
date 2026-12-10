@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using USS.StockMarket.GrowwApp;
+using USS.StockMarket.GrowwAppModel;
 
 namespace USS.StockMarket.ApiService.Controllers
 {
@@ -31,6 +32,13 @@ namespace USS.StockMarket.ApiService.Controllers
         public async Task<IActionResult> GetQuote(string exchange, string trading_symbol)
         {
             var response = await service.GetQuote(exchange, trading_symbol);
+            return Ok(response);
+        }
+
+        [HttpPost("GetOrderMargin")]
+        public async Task<IActionResult> GetOrderMargin([FromBody] List<OrderMarginRequest> request)
+        {
+            var response = await service.GetOrderMargin(request);
             return Ok(response);
         }
 

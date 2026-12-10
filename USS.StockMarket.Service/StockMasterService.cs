@@ -21,19 +21,19 @@ namespace USS.StockMarket.Service
 
         public async Task<UserDetail> GetUserDetail()
         {
-            var response = await _http.client.GetFromJsonAsync<UserDetail>("StockMaster/UserDetail");
+            var response = await _http.client.GetFromJsonAsync<UserDetail>("Groww/UserDetail");
             return response;
         }
 
         public async Task<UserMargin> GetUserMargin()
         {
-            var response = await _http.client.GetFromJsonAsync<UserMargin>("StockMaster/UserMargin");
+            var response = await _http.client.GetFromJsonAsync<UserMargin>("Groww/UserMargin");
             return response;
         }
 
         public async Task<Quote> GetQuote(string exchange, string trading_symbol)
         {
-            var response = await _http.client.GetFromJsonAsync<Quote>($"StockMaster/GetQuote/{exchange}/{trading_symbol}");
+            var response = await _http.client.GetFromJsonAsync<Quote>($"Groww/GetQuote/{exchange}/{trading_symbol}");
             return response;
         }
 
