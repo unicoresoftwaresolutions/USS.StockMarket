@@ -42,6 +42,20 @@ namespace USS.StockMarket.ApiService.Controllers
             return Ok(response);
         }
 
+        [HttpPost("OrderCreate")]
+        public async Task<IActionResult> OrderCreate([FromBody] OrderCreateRequest request)
+        {
+            var response = await service.OrderCreate(request);
+            return Ok(response);
+        }
+
+        [HttpGet("OrderList")]
+        public async Task<IActionResult> OrderList()
+        {
+            var response = await service.OrderList();
+            return Ok(response);
+        }
+
         [HttpPost]
         public string Post([FromBody] GrowwRequest request, GrowwHTTPClient httpclient)
         {

@@ -6,27 +6,54 @@
         @SelectedStock.trading_symbol - @SelectedStock.name
     </div>
     <div class="card-body">
-        @if (quoteNSE == null && quoteBSE == null)
+        @if (quoteNSE == null )
         {
             <p>Loading quotes...</p>
-        }
-        else if (quoteNSE == null)
-        {
-            <p>Quote (NSE): Not available</p>
-        }
-        else if (quoteBSE == null)
-        {
-            <p>Quote (BSE): Not available</p>
-        }
+        }        
         else
         {
-            <p>Quote (NSE): @quoteNSE.last_price</p>
-            <p>Quote (BSE): @quoteBSE.last_price</p>
+            <div class="input-group mb-3">
+                <span class="input-group-text">Price</span>
+                <input type="number" class="form-control" readonly @bind="quoteNSE.last_price">
+                <span class="input-group-text">Qty</span>
+                <input type="number" class="form-control" @bind="Qty">
+                <span class="input-group-text">Buy %</span>
+                <input type="number" class="form-control" @bind="BuyPer">
+                <span class="input-group-text">Sell %</span>
+                <input type="number" class="form-control" @bind="SellPer">
+            </div>
+            <table>
+                <tr>
+                    <td>Buy</td>
+                    <td>@BuyPrice</td>
+                    <td>X</td>
+                    <td>@Qty</td>
+                    <td>=</td>
+                    <td>@BuyAmount</td>
+                </tr>
+                <tr>
+                    <td>Sell</td>
+                    <td>@SellPrice</td>
+                    <td>X</td>
+                    <td>@Qty</td>
+                    <td>=</td>
+                    <td>@SellAmount</td>
+                </tr>
+                <tr>
+                    <td>Profit</td>
+                    <td colspan="4"></td>
+                    <td>@Profit</td>
+                </tr>
+            </table>
         }
 
     </div>
     <div class="card-footer">
-        <button type="button" class="btn btn-success">Buy</button>
+        <div class="input-group mb-3">
+            <span class="input-group-text">order_reference_id</span>
+            <input type="text" class="form-control" @bind="order_reference_id">            
+        </div>
+        <button type="button" class="btn btn-success" @onclick="BuyStock">Buy</button>
         <button type="button" class="btn btn-danger">Sell</button>
     </div>
 </div>
@@ -35,14 +62,41 @@
     [Parameter]
     public StockMaster SelectedStock { get; set; }
     public Quote quoteNSE { get; set; }
-    public Quote quoteBSE { get; set; }
-
+    public float LastPrice { get => quoteNSE?.last_price ?? 0; }
+    public int Qty { get; set; } = 1;
+    public float BuyPer { get; set; } = 0.25f;
+    public float SellPer { get; set; } = 0.25f;
+    public double BuyPrice { get => Math.Round(LastPrice - (LastPrice * BuyPer / 100),2); }
+    public double SellPrice { get => Math.Round(LastPrice + (LastPrice * SellPer / 100),2); }
+    public double BuyAmount { get => BuyPrice * Qty; }
+    public double SellAmount { get => SellPrice * Qty; }
+    public double Profit { get => Math.Round(SellAmount - BuyAmount,2); }
+    public string order_reference_id { get; set; } = "USS-261211-01";
     protected override async Task OnParametersSetAsync()
     {
         if (SelectedStock != null)
         {
             quoteNSE = await stockMasterService.GetQuote("NSE", SelectedStock.trading_symbol);
-            quoteBSE = await stockMasterService.GetQuote("BSE", SelectedStock.trading_symbol);
+            Qty = (int)(10000/quoteNSE.last_price );
         }
+    }
+    async Task BuyStock()
+    {
+        var orderRequest = new OrderCreateRequest
+        {
+            segment = "CASH",
+            trading_symbol = SelectedStock.trading_symbol,
+            exchange = "NSE",
+            transaction_type = "BUY",
+            quantity = Qty,
+            price = (decimal) BuyPrice,
+            order_type = "LIMIT",
+            product = "MIS",
+            order_reference_id = order_reference_id,
+            validity = "DAY"
+        };
+        // Call the API to create the order
+        var response = await stockMasterService.OrderCreate(orderRequest);
+        // Handle the response as needed
     }
 }

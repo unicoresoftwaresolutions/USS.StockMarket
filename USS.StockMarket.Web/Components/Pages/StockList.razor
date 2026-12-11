@@ -1,56 +1,70 @@
 ﻿@inject StockMasterService stockMasterService
 
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Stocks</span>
+                        <input type="text" class="form-control" @bind="SearchText" @onkeyup="HandleKeyUp" placeholder="Search">
+                        <button class="btn btn-success" type="submit" @onclick="OnSearch">Go</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (lstStock != null && lstStock.Count > 0)
+                    {
+                        <div style="max-height: 250px; overflow-y: auto;">
+                            <table class="table table-striped table-bordered table-hover mb-0">
+                                <thead style="position: sticky; top: 0; z-index: 1; background-color: white;">
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var stock in lstStock)
+                                    {
+                                        <tr @ondblclick="@(() => OnStockSelected(stock))">
+                                            <td>@stock.trading_symbol</td>
+                                            <td>@stock.name</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p>No stocks available.</p>
+                    }
+                </div>
+                <div class="card-footer">
+                    @if (lstStock.Count() > 0)
+                    {
+                        <p>
+                            @lstStock.Count() Stocks found
+                        </p>
+                    }
+                </div>
+            </div>
 
-<div class="card">
-    <div class="card-header">
-        <div class="input-group mb-3">
-            <span class="input-group-text">Stocks</span>
-            <input type="text" class="form-control" @bind="SearchText" placeholder="Search">
-            <button class="btn btn-success" type="submit" @onclick="OnSearch">Go</button>
+        </div>
+        <div class="col-8">
+            @if (SelectedStock != null)
+            {
+                <StockDetailView SelectedStock="@SelectedStock" />
+            }
         </div>
     </div>
-    <div class="card-body">
-        @if (lstStock != null && lstStock.Count > 0)
-        {
-            <div style="max-height: 250px; overflow-y: auto;">
-                <table class="table table-striped table-bordered table-hover mb-0">
-                    <thead style="position: sticky; top: 0; z-index: 1; background-color: white;">
-                        <tr>
-                            <th>Symbol</th>
-                            <th>Name</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var stock in lstStock)
-                        {
-                            <tr @ondblclick="@(() => OnStockSelected(stock))">
-                                <td>@stock.trading_symbol</td>
-                                <td>@stock.name</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-        else
-        {
-            <p>No stocks available.</p>
-        }
-    </div>
-    <div class="card-footer">
-        @if (lstStock.Count() > 0)
-        {
-            <p>
-                @lstStock.Count() Stocks found
-            </p>
-        }
+    <div class="row">
+        <div class="col-4">
+            <OrderListView />
+        </div>
     </div>
 </div>
 
-@if(SelectedStock != null)
-{
-    <StockDetailView SelectedStock="@SelectedStock" />
-}
+
 @code {
 
     public List<StockMaster> lstStock { get; set; } = new();
@@ -73,12 +87,25 @@
     async Task OnStockSelected(StockMaster data)
     {
         SelectedStock = data;
-        
-    }
 
+    }
+    private void HandleKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            OnSearch();
+        }
+    }
     async Task OnSearch()
     {
-       lstStock = await stockMasterService.Search(SearchText);
+        if(string.IsNullOrWhiteSpace(SearchText))
+        {
+            lstStock = stockMasterService.lstStock;
+        }
+        else
+        {
+            lstStock = await stockMasterService.Search(SearchText);
+        }   
     }
 
 }

@@ -41,6 +41,26 @@ namespace USS.StockMarket.Service
         {
             var response = await _http.client.GetFromJsonAsync<List<StockMaster>>($"StockMaster/Search/{searchText}");
             return response;
-        }   
+        }
+
+        public async Task<OrderMarginResponse> GetOrderMargin(List<OrderMarginRequest> request)
+        {
+            var response = await _http.client.PostAsJsonAsync<List<OrderMarginRequest>>("Groww/GetOrderMargin", request);
+            var data = await response.Content.ReadFromJsonAsync<OrderMarginResponse>();
+            return data;
+        }
+
+        public async Task<OrderCreateResponse> OrderCreate(OrderCreateRequest request)
+        {
+            var response = await _http.client.PostAsJsonAsync<OrderCreateRequest>("Groww/OrderCreate", request);
+            var data = await response.Content.ReadFromJsonAsync<OrderCreateResponse>();
+            return data;
+        }
+
+        public async Task<OrderListResponse> OrderList()
+        {
+            var response = await _http.client.GetFromJsonAsync<OrderListResponse>("Groww/OrderList");
+            return response;
+        }
     }
 }

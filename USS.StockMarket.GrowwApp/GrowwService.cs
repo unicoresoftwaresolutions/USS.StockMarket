@@ -37,5 +37,17 @@ namespace USS.StockMarket.GrowwApp
             var response = await client.PostAsync<List<OrderMarginRequest>, OrderMarginResponse>($"margins/detail/orders?segment=CASH", requests);
             return response;
         }
+
+        public async Task<OrderCreateResponse> OrderCreate(OrderCreateRequest requests)
+        {
+            var response = await client.PostAsync<OrderCreateRequest, OrderCreateResponse>($"order/create", requests);
+            return response;
+        }
+
+        public async Task<OrderListResponse> OrderList()
+        {
+            var response = await client.GetAsync<OrderListResponse>($"order/list?segment=CASH&page=0&page_size=100");
+            return response;
+        }
     }
 }
