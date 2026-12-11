@@ -49,6 +49,20 @@ namespace USS.StockMarket.ApiService.Controllers
             return Ok(response);
         }
 
+        [HttpPost("OrderModify")]
+        public async Task<IActionResult> OrderModify([FromBody] OrderModifyRequest request)
+        {
+            var response = await service.OrderModify(request);
+            return Ok(response);
+        }
+
+        [HttpPost("OrderCancel")]
+        public async Task<IActionResult> OrderCancel([FromBody] OrderCancelRequest request)
+        {
+            var response = await service.OrderCancel(request);
+            return Ok(response);
+        }
+
         [HttpGet("OrderList")]
         public async Task<IActionResult> OrderList()
         {

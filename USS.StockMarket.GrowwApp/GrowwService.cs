@@ -44,6 +44,18 @@ namespace USS.StockMarket.GrowwApp
             return response;
         }
 
+        public async Task<OrderModifyResponse> OrderModify(OrderModifyRequest requests)
+        {
+            var response = await client.PostAsync<OrderModifyRequest, OrderModifyResponse>($"order/modify", requests);
+            return response;
+        }
+
+        public async Task<OrderCancelResponse> OrderCancel(OrderCancelRequest requests)
+        {
+            var response = await client.PostAsync<OrderCancelRequest, OrderCancelResponse>($"order/cancel", requests);
+            return response;
+        }
+
         public async Task<OrderListResponse> OrderList()
         {
             var response = await client.GetAsync<OrderListResponse>($"order/list?segment=CASH&page=0&page_size=100");

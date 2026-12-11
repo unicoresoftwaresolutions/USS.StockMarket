@@ -1,5 +1,6 @@
 
 using System.Net.Http.Json;
+using System.Runtime.InteropServices.Marshalling;
 using USS.Base.Service;
 using USS.StockMarket.GrowwAppModel;
 using USS.StockMarket.Model;
@@ -57,6 +58,20 @@ namespace USS.StockMarket.Service
             return data;
         }
 
+        public async Task<OrderModifyResponse> OrderModify(OrderModifyRequest request)
+        {
+            var response = await _http.client.PostAsJsonAsync<OrderModifyRequest>("Groww/OrderModify", request);
+            var data = await response.Content.ReadFromJsonAsync<OrderModifyResponse>();
+            return data;
+        }
+
+        public async Task<OrderCancelResponse> OrderCancel(OrderCancelRequest request)
+        {
+            var response = await _http.client.PostAsJsonAsync<OrderCancelRequest>("Groww/OrderCancel", request);
+            var data = await response.Content.ReadFromJsonAsync<OrderCancelResponse>();
+            return data;
+        }
+
         public async Task<OrderListResponse> OrderList()
         {
             var response = await _http.client.GetFromJsonAsync<OrderListResponse>("Groww/OrderList");
@@ -64,3 +79,4 @@ namespace USS.StockMarket.Service
         }
     }
 }
+ExceptionAsNaNMarshaller njh                          
