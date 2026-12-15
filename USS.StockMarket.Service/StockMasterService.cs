@@ -71,12 +71,15 @@ namespace USS.StockMarket.Service
             var data = await response.Content.ReadFromJsonAsync<OrderCancelResponse>();
             return data;
         }
-
+        public async Task<OrderTradeResponse> OrderTrade(string groww_order_id)
+        {
+            var response = await _http.client.GetFromJsonAsync<OrderTradeResponse>($"Groww/OrderTrade/{groww_order_id}");
+            return response;
+        }
         public async Task<OrderListResponse> OrderList()
         {
             var response = await _http.client.GetFromJsonAsync<OrderListResponse>("Groww/OrderList");
             return response;
         }
     }
-}
-ExceptionAsNaNMarshaller njh                          
+}                       

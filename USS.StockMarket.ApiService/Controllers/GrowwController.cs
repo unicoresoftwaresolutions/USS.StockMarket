@@ -63,6 +63,14 @@ namespace USS.StockMarket.ApiService.Controllers
             return Ok(response);
         }
 
+        [HttpGet("OrderTrade")]
+        public async Task<IActionResult> OrderTrade(string groww_order_id   )
+        {
+            var response = await service.OrderTrade(groww_order_id);
+            return Ok(response);
+        }
+
+
         [HttpGet("OrderList")]
         public async Task<IActionResult> OrderList()
         {
