@@ -76,6 +76,19 @@ namespace USS.StockMarket.ApiService.Controllers
             var response = await service.OrderStatus(groww_order_id);
             return Ok(response);
         }
+        [HttpGet("OrderDetail")]
+        public async Task<IActionResult> OrderDetail(string groww_order_id)
+        {
+            var response = await service.OrderDetail(groww_order_id);
+            return Ok(response);
+        }
+
+        [HttpGet("OrderStatusByReference")]
+        public async Task<IActionResult> OrderStatusByReference(string order_reference_id)
+        {
+            var response = await service.OrderStatusByReference(order_reference_id);
+            return Ok(response);
+        }
 
 
         [HttpGet("OrderList")]
