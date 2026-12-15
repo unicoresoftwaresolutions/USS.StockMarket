@@ -76,6 +76,11 @@ namespace USS.StockMarket.Service
             var response = await _http.client.GetFromJsonAsync<OrderTradeResponse>($"Groww/OrderTrade/{groww_order_id}");
             return response;
         }
+        public async Task<OrderStatusResponse> OrderStatus(string groww_order_id)
+        {
+            var response = await _http.client.GetFromJsonAsync<OrderStatusResponse>($"Groww/OrderStatus/{groww_order_id}");
+            return response;
+        }
         public async Task<OrderListResponse> OrderList()
         {
             var response = await _http.client.GetFromJsonAsync<OrderListResponse>("Groww/OrderList");

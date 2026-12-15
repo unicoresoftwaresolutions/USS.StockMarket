@@ -63,6 +63,12 @@ namespace USS.StockMarket.GrowwApp
             return response;
         }
 
+        public async Task<OrderStatusResponse> OrderStatus(string groww_order_id)
+        {
+            var response = await client.GetAsync<OrderStatusResponse>($"order/status/{groww_order_id}?segment=CASH");
+            return response;
+        }
+
         public async Task<OrderListResponse> OrderList()
         {
             var response = await client.GetAsync<OrderListResponse>($"order/list?segment=CASH&page=0&page_size=100");
