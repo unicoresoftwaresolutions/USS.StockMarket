@@ -82,6 +82,13 @@ namespace USS.StockMarket.ApiService.Controllers
             var response = await service.OrderDetail(groww_order_id);
             return Ok(response);
         }
+        
+        [HttpGet("Getcandles/{groww_symbol}/{start_time}/{end_time}/{candle_interval}/{exchange}")]
+        public async Task<IActionResult> Getcandles(string groww_symbol, string start_time, string end_time, string candle_interval = "5minute", string exchange = "NSE")
+        {
+            var response = await service.Getcandles(groww_symbol, start_time, end_time, candle_interval, exchange);
+            return Ok(response);
+        }
 
         [HttpGet("OrderStatusByReference")]
         public async Task<IActionResult> OrderStatusByReference(string order_reference_id)

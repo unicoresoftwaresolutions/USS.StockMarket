@@ -77,6 +77,21 @@
         if (SelectedStock != null)
         {
             quoteNSE = await stockMasterService.GetQuote("NSE", SelectedStock.trading_symbol);
+            var data = Quotes.Datas.FirstOrDefault(q => q.stock.trading_symbol == SelectedStock.trading_symbol);
+            if (data == null)
+            {
+                data = new Quotes.QuoteDetail
+                    {
+                        stock = (StockMaster)SelectedStock.Clone(),
+                        quote = quoteNSE
+                    };
+                Quotes.Datas.Add(data);
+            }
+            else
+            {
+                data.quote = quoteNSE;
+            }
+
             Qty = (int)(10000/quoteNSE.last_price );
         }
     }

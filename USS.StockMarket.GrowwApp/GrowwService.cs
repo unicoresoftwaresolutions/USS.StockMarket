@@ -86,5 +86,11 @@ namespace USS.StockMarket.GrowwApp
             var response = await client.GetAsync<OrderDetail>($"order/detail/{groww_order_id}?segment=CASH");
             return response;
         }
+
+        public async Task<CandleResponse> Getcandles( string groww_symbol, string start_time, string end_time,string candle_interval = "5minute", string exchange = "NSE")
+        {
+            var response = await client.GetAsync<CandleResponse>($"historical/candles?segment=CASH&exchange={exchange}&groww_symbol={groww_symbol}&start_time={start_time}&end_time={end_time}&candle_interval={candle_interval}");
+            return response;
+        }
     }
 }
