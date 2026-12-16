@@ -10,7 +10,7 @@
         <div class="input-group mb-3">
             <span class="input-group-text">Stocks</span>
             <input type="text" class="form-control" @bind="SearchText" @onkeyup="HandleKeyUp" placeholder="Search">
-            <button class="btn btn-success" type="submit" @onclick="OnLoad">Load</button>
+            <button class="btn btn-success" type="submit" @onclick="OnLoad" disabled=@IsDisable>Load</button>
         </div><button id="sheetjsexport"><b>Export as XLSX</b></button>
     </div>
     <div class="card-body">
@@ -127,7 +127,9 @@
     public static List<QuoteDetail> Datas { get; set; } = new List<QuoteDetail>();
     private List<QuoteDetail> LDatas { get; set; } = new();
 
-    public string SearchText { get; set; }
+    private bool IsDisable { get; set; } = false;
+
+    public string SearchText { get; set; } = "ICICIBANK,HDFCBANK,BHARTIARTL,INFY,SBIN,LT,AXISBANK,SUNPHARMA,RELIANCE,TCS,SHRIRAMFIN,BAJFINANCE,ULTRACEMCO,ETERNAL,BSE,ADANIPORTS,KOTAKBANK,ADANIENT,HCLTECH,TECHM,BEL,APOLLOHOSP,EICHERMOT,INDIGO,HINDALCO,TITAN,ONGC,ITC,TMPV,HINDUNILVR,JIOFIN,MARUTI,POWERGRID,HDFCLIFE,TRENT,BAJAJ-AUTO,DRREDDY,SBILIFE,NESTLEIND,MAXHEALTH,CIPLA,NTPC,GRASIM,TATACONSUM,ASIANPAINT,COALINDIA,JSWSTEEL,BAJAJFINSV,TATASTEEL";
     public class QuoteDetail
     {
         public StockMaster stock { get; set; }
@@ -159,6 +161,7 @@
         }
         else
         {
+            IsDisable = true;
             LDatas.Clear();
             foreach (string item in SearchText.Split(","))
             {
@@ -170,7 +173,7 @@
                     LDatas.Add(new QuoteDetail { stock = stock, quote = quote });
                 }
             }
-           
+            IsDisable = false;           
         }
     }
 }
