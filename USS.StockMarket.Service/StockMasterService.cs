@@ -9,7 +9,7 @@ namespace USS.StockMarket.Service
 {
     public class StockMasterService : BaseService<StockMaster>
     {
-        public List<StockMaster> lstStock 
+        public List<StockMaster>  lstStock 
         {
             get;
             set; 

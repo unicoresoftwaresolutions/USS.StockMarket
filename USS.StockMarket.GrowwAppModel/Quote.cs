@@ -34,6 +34,8 @@ namespace USS.StockMarket.GrowwAppModel
         public int? total_buy_quantity { get; set; }
         public int? total_sell_quantity { get; set; }
         public int? volume { get; set; }
+        public float? week_52_high { get; set; }
+        public float? week_52_low { get; set; }
 
 
     }

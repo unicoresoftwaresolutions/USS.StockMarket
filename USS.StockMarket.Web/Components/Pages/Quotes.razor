@@ -1,23 +1,35 @@
-﻿@page "/Quotes"
+﻿
+@page "/Quotes"
 @using USS.StockMarket.GrowwAppModel
+@inject StockMasterService stockMasterService
+
+@rendermode InteractiveServer
 
 <div class="card">
     <div class="card-header">
-        Quotes - <button id="sheetjsexport"><b>Export as XLSX</b></button>
+        <div class="input-group mb-3">
+            <span class="input-group-text">Stocks</span>
+            <input type="text" class="form-control" @bind="SearchText" @onkeyup="HandleKeyUp" placeholder="Search">
+            <button class="btn btn-success" type="submit" @onclick="OnLoad">Load</button>
+        </div><button id="sheetjsexport"><b>Export as XLSX</b></button>
     </div>
     <div class="card-body">
-        @if (Datas != null && Datas.Count > 0)
+        @if (LDatas != null && LDatas.Count > 0)
         {
             <div style="max-height: 250px; overflow: auto;">
                 <table class="table table-striped table-bordered table-hover mb-0" id="StockQuotes">
                     <thead style="position: sticky; top: 0; z-index: 1; background-color: white;">
                         <tr>
                             <th>Name</th>
-                            <th>Price</th>
                             <th class="text-end"> % </th>
-                            <th class ="text-end">Low</th>
+                            <th class="text-end">Low 52W</th>
+
+                            <th class="text-end">Low</th>
                             <th class ="text-end">Open</th>
+                            <th class="text-end">Close</th>
                             <th class="text-end">High</th>
+                            
+                            <th class="text-end">High 52W</th>
                             <th class="text-end">bid_price</th>
                             <th class="text-end">bid_quantity</th>
                             <th class="text-end">total_buy_quantity</th>
@@ -27,7 +39,27 @@
                             <th class="text-end">Lower</th>
                             <th class="text-end">Average</th>
                             <th class="text-end">Upper</th>
+                            
+                            <th class="text-end">Lower TRance</th>
+                            <th class="text-end">Upper TRance</th>
 
+                            
+                            <th class="text-end">market_cap</th>
+
+                            <th class="text-end">offer_price</th>
+                            <th class="text-end">offer_quantity</th>
+
+                            
+                            <th class="text-end">open interest</th>
+                            <th class="text-end">Pre OI</th>
+                            <th class="text-end">OI Change</th>
+                            <th class="text-end">OI %</th>
+                            
+                            <th class="text-end">implied_volatility</th>
+                            <th>Last Price</th>
+                            <th>last_trade_quantity</th>
+                            <th>last_trade_time</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -35,11 +67,13 @@
                         {
                             <tr >
                                 <td>@d.stock.trading_symbol - @d.stock.name</td>
-                                <td class="text-end">@d.quote.last_price?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.day_change_perc?.ToString("N2") </td>
+                                <td class="text-end">@d.quote.week_52_low?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.ohlc.low?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.ohlc.open?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.ohlc.close?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.ohlc.high?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.week_52_high?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.bid_price?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.bid_quantity?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.total_buy_quantity?.ToString("N2")</td>
@@ -48,6 +82,25 @@
                                 <td class="text-end">@d.quote.lower_circuit_limit?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.average_price?.ToString("N2")</td>
                                 <td class="text-end">@d.quote.upper_circuit_limit?.ToString("N2")</td>
+                                    
+                                <td class="text-end">@d.quote.low_trade_range?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.high_trade_range?.ToString("N2")</td>
+                                    
+                                <td class="text-end">@d.quote.market_cap?.ToString("N2")</td>
+                                    
+                                <td class="text-end">@d.quote.offer_price?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.offer_quantity?.ToString("N2")</td>
+
+                                <td class="text-end">@d.quote.open_interest?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.previous_open_interest?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.oi_day_change?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.oi_day_change_percentage?.ToString("N2")</td>
+                                    
+                                <td class="text-end">@d.quote.implied_volatility?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.last_price?.ToString("N2")</td>
+                                <td class="text-end">@d.quote.last_trade_quantity?.ToString("N2")</td>
+                                    
+                                <td class="text-end">@d.quote.last_trade_time</td>
                             </tr>
                         }
                     </tbody>
@@ -69,11 +122,55 @@
     });
 </script>
 @code {
-    public static List<QuoteDetail> Datas { get; set; } = new List<QuoteDetail>();
 
+    public List<StockMaster> lstStock { get; set; } = new();
+    public static List<QuoteDetail> Datas { get; set; } = new List<QuoteDetail>();
+    private List<QuoteDetail> LDatas { get; set; } = new();
+
+    public string SearchText { get; set; }
     public class QuoteDetail
     {
         public StockMaster stock { get; set; }
         public Quote quote { get; set; }
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+
+        if (stockMasterService.lstStock == null)
+        {
+            stockMasterService.lstStock = await stockMasterService.AllAsync();
+        }
+        lstStock = stockMasterService.lstStock;
+        OnLoad();
+    }
+    private void HandleKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            OnLoad();
+        }
+    }
+    async Task OnLoad()
+    {
+        if (string.IsNullOrWhiteSpace(SearchText))
+        {
+            LDatas = Datas;
+        }
+        else
+        {
+            LDatas.Clear();
+            foreach (string item in SearchText.Split(","))
+            {
+                string str = item.Trim();
+                var stock = lstStock.FirstOrDefault(x => x.trading_symbol.Equals(str, StringComparison.OrdinalIgnoreCase));
+                if (stock != null)
+                {
+                    var quote = await stockMasterService.GetQuote("NSE", stock.trading_symbol);
+                    LDatas.Add(new QuoteDetail { stock = stock, quote = quote });
+                }
+            }
+           
+        }
     }
 }
