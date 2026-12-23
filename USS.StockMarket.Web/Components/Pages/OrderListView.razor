@@ -12,9 +12,9 @@
         {
             @foreach (var oStatus in orderStatusItems)
             {
-                <div class="card">
+                <div class="card" @key="oStatus">
                     <div class="card-header" @onclick="() => ToggleStatus(oStatus)">
-                        @oStatus.Status <span class="badge bg-primary">@oStatus.Datas.Count()</span>
+                        @oStatus.Status <span class="badge bg-primary">@oStatus.Count</span>
                     </div>
                     <div class="card-body">
                         @if (oStatus.IsShown)
@@ -26,77 +26,77 @@
                                     </div>
                                     <div class="col-9">
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col text-end">
                                                 Buy Price
                                             </div>
-                                            <div class="col">
+                                            <div class="col text-end">
                                                 Sell Price
                                             </div>
-                                            <div class="col">
+                                            <div class="col text-end">
                                                 Buy Qty
                                             </div>
-                                            <div class="col">
+                                            <div class="col text-end">
                                                 Sell Qty
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                @foreach (var og in oStatus.Datas)
+                                @foreach (var og in orderItems.Where(x=> x.OrderStatus==oStatus.Status))
                                 {
                                     var buyAvgPrice = (og.BuyQty == 0) ? 0 : og.BuyPrice / og.BuyQty;
 
                                     var sellAvgPrice = (og.SellQty == 0) ? 0 : og.SellPrice / og.SellQty;
 
-                                    <div class="row" @onclick="@( () => ToggleOrder(og))">
+                                    <div @key="og" class="row" @onclick="@( () => ToggleOrder(og))">
                                         <div class="col-3">
-                                            @og.Symbol - @og.IsShown
+                                            @og.Symbol
                                         </div>
                                         <div class="col-9">
                                             <div class="row">
-                                                <div class="col">
+                                                <div class="col text-end">
                                                     @buyAvgPrice.ToString("N2")
                                                 </div>
-                                                <div class="col">
+                                                <div class="col text-end">
                                                     @sellAvgPrice.ToString("N2")
                                                 </div>
-                                                <div class="col">
+                                                <div class="col text-end">
                                                     @og.BuyQty
                                                 </div>
-                                                <div class="col">
+                                                <div class="col text-end">
                                                     @og.SellQty
                                                 </div>
                                             </div>
                                         </div>
                                         @if(og.IsShown)
                                         {
-                                            <div class="col-12">
+                                            <div class="col-1">
+
+                                            </div>
+                                            <div class="col-6">
                                                 <table class="table table-striped table-bordered table-hover mb-0">
                                                     <thead>
                                                         <tr>
-                                                            <th>Order ID</th>
-                                                            <th>Symbol</th>
-                                                            <th>Quantity</th>
-                                                            <th>Price</th>
-                                                            <th>amo_status</th>
-                                                            <th>transaction_type</th>
+                                                            <th>Time</th>
+                                                            <th>Buy Price</th>
+                                                            <th>Sell Price</th>
+                                                            <th>Buy Qty</th>
+                                                            <th>Sell Qty</th>
                                                             <th>order_type</th>
                                                             <th>remark</th>
-                                                            <th>order_status</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach (var order in oStatus.data)
+                                                        @foreach (var order in og.data.OrderBy(x=> x.created_at))
                                                         {
                                                             <tr>
-                                                                <td>@order.groww_order_id</td>
-                                                                <td>@order.trading_symbol</td>
-                                                                <td>@order.quantity</td>
-                                                                <td>@order.price.ToString("N2")</td>
-                                                                <td>@order.amo_status</td>
-                                                                <td>@order.transaction_type</td>
+                                                                <td>@order.created_at.ToString("HH:mm") - @order.transaction_type </td>
+                                                                <td class="text-end">@(order.transaction_type == "BUY" ? (order.price == 0 ? order.average_fill_price : order.price).ToString("N2") : string.Empty)</td>
+                                                                <td class="text-end">@(order.transaction_type == "SELL" ? (order.price == 0 ? order.average_fill_price : order.price).ToString("N2") : string.Empty)</td>
+                                                                
+                                                                <td class="text-end">@(order.transaction_type == "BUY" ? order.quantity.ToString() : string.Empty)</td>
+                                                                <td class="text-end">@(order.transaction_type == "SELL" ? order.quantity.ToString() : string.Empty)</td>
                                                                 <td>@order.order_type</td>
                                                                 <td>@order.remark</td>
-                                                                <td>@order.order_status</td>
 
                                                             </tr>
                                                         }
@@ -130,6 +130,7 @@
 @code {
     List<OrderDetail> orders { get; set; } = new List<OrderDetail>();
     List<OrderStatusItem> orderStatusItems { get; set; } = new List<OrderStatusItem>();
+    List<OrderItem> orderItems { get; set; } = new List<OrderItem>();
 
     override protected async Task OnInitializedAsync()
     {
@@ -143,16 +144,19 @@
     async Task ToggleOrder(OrderItem item)
     {
         item.IsShown = !item.IsShown;
-        ShouldRender();
     }
     async Task RefreshOrders()
     {
         var res = await stockMasterService.OrderList();
         orders.Clear();
+        orderStatusItems.Clear();
+        orderItems.Clear();
+
         foreach (var order in res.order_list)
         {
             orders.Add(order);
         }
+
         var lstOrderStatus = orders.GroupBy(x => x.order_status)
                                    .OrderByDescending(x => x.Key)
                                    .Select(x => new OrderStatusItem 
@@ -160,18 +164,27 @@
                                                     Status = x.Key, 
                                                     Count = x.Count(), 
                                                     data = x, 
-                                                    Datas = x.GroupBy(y=> y.trading_symbol).OrderBy(y=> y.Key).Select(y=> new OrderItem()
-                                                    {
-                                                        Symbol = y.Key,
-                                                        BuyQty = y.Where(z=> z.transaction_type == "BUY").Sum(z=> z.quantity),
-                                                        SellQty = y.Where(z => z.transaction_type == "SELL").Sum(z => z.quantity),
-                                                        BuyPrice = y.Where(z => z.transaction_type == "BUY").Sum(z => z.price),
-                                                        SellPrice = y.Where(z => z.transaction_type == "SELL").Sum(z => z.price),
-                                                    }),
                                                     IsShown = false 
                                                 });
-        orderStatusItems.Clear();
         orderStatusItems.AddRange(lstOrderStatus);
+
+        foreach (var statusItem in orderStatusItems)
+        {
+            var groupedOrders = statusItem.data.GroupBy(y => y.trading_symbol)
+                                               .OrderBy(y => y.Key)
+                                               .Select(y => new OrderItem()
+                                               {
+                                                   Symbol = y.Key,
+                                                   BuyQty = y.Where(z => z.transaction_type == "BUY").Sum(z => z.quantity),
+                                                   SellQty = y.Where(z => z.transaction_type == "SELL").Sum(z => z.quantity),
+                                                   BuyPrice = y.Where(z => z.transaction_type == "BUY").Sum(z => (z.price==0?z.average_fill_price:z.price) * z.quantity),
+                                                   SellPrice = y.Where(z => z.transaction_type == "SELL").Sum(z => (z.price == 0 ? z.average_fill_price : z.price) * z.quantity),
+                                                   data = y,
+                                                   OrderStatus = statusItem.Status,
+                                                   IsShown = false
+                                               });
+            orderItems.AddRange(groupedOrders);
+        }
     }
 
     class OrderStatusItem
@@ -180,7 +193,6 @@
         public int Count { get; set; }
         public bool IsShown { get; set; }
         public IEnumerable<OrderDetail> data { get; set; }  
-        public IEnumerable<OrderItem> Datas{ get; set; }
     }
 
     class OrderItem
@@ -193,6 +205,7 @@
         public decimal SellPrice { get; set; }
         public decimal SellAvgPrice { get; set; }
         public IEnumerable<OrderDetail> data { get; set; }
+        public string OrderStatus { get; set; }
         public bool IsShown { get; set; }
     }
 
