@@ -1,5 +1,6 @@
-﻿@using USS.StockMarket.GrowwAppModel
-
+﻿@page "/orders"
+@using USS.StockMarket.GrowwAppModel
+@rendermode InteractiveServer
 @inject StockMasterService stockMasterService
 
 <div class="card">
@@ -7,47 +8,118 @@
         <h3>Order List</h3>
     </div>
     <div class="card-body">
-        <table class="table table-striped table-bordered table-hover mb-0">
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Symbol</th>
-                    <th>Quantity</th>
-                    <th>Price</th>
-                    <th>amo_status</th>
-                    <th>transaction_type</th>
-                    <th>order_type</th>
-                    <th>remark</th>
-                    <th>order_status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (orders != null && orders!= null && orders.Count() > 0)
-                {
-                    @foreach (var order in orders)
-                    {
-                        <tr>
-                            <td>@order.groww_order_id</td>
-                            <td>@order.trading_symbol</td>
-                            <td>@order.quantity</td>
-                            <td>@order.price.ToString("N2")</td>
-                            <td>@order.amo_status</td>
-                            <td>@order.transaction_type</td>
-                            <td>@order.order_type</td>
-                            <td>@order.remark</td>
-                            <td>@order.order_status</td>
-                            
-                        </tr>
-                    }
-                }
-                else
-                {
-                    <tr>
-                        <td colspan="5">No orders found.</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+        @if (orders != null && orders != null && orders.Count() > 0)
+        {
+            @foreach (var oStatus in orderStatusItems)
+            {
+                <div class="card">
+                    <div class="card-header" @onclick="() => ToggleStatus(oStatus)">
+                        @oStatus.Status <span class="badge bg-primary">@oStatus.Datas.Count()</span>
+                    </div>
+                    <div class="card-body">
+                        @if (oStatus.IsShown)
+                        {
+                            <div class="container-fluid">
+                                <div class="row bg-primary text-white">
+                                    <div class="col-3">
+                                        Symbol
+                                    </div>
+                                    <div class="col-9">
+                                        <div class="row">
+                                            <div class="col">
+                                                Buy Price
+                                            </div>
+                                            <div class="col">
+                                                Sell Price
+                                            </div>
+                                            <div class="col">
+                                                Buy Qty
+                                            </div>
+                                            <div class="col">
+                                                Sell Qty
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @foreach (var og in oStatus.Datas)
+                                {
+                                    var buyAvgPrice = (og.BuyQty == 0) ? 0 : og.BuyPrice / og.BuyQty;
+
+                                    var sellAvgPrice = (og.SellQty == 0) ? 0 : og.SellPrice / og.SellQty;
+
+                                    <div class="row" @onclick="@( () => ToggleOrder(og))">
+                                        <div class="col-3">
+                                            @og.Symbol - @og.IsShown
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="row">
+                                                <div class="col">
+                                                    @buyAvgPrice.ToString("N2")
+                                                </div>
+                                                <div class="col">
+                                                    @sellAvgPrice.ToString("N2")
+                                                </div>
+                                                <div class="col">
+                                                    @og.BuyQty
+                                                </div>
+                                                <div class="col">
+                                                    @og.SellQty
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if(og.IsShown)
+                                        {
+                                            <div class="col-12">
+                                                <table class="table table-striped table-bordered table-hover mb-0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Order ID</th>
+                                                            <th>Symbol</th>
+                                                            <th>Quantity</th>
+                                                            <th>Price</th>
+                                                            <th>amo_status</th>
+                                                            <th>transaction_type</th>
+                                                            <th>order_type</th>
+                                                            <th>remark</th>
+                                                            <th>order_status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var order in oStatus.data)
+                                                        {
+                                                            <tr>
+                                                                <td>@order.groww_order_id</td>
+                                                                <td>@order.trading_symbol</td>
+                                                                <td>@order.quantity</td>
+                                                                <td>@order.price.ToString("N2")</td>
+                                                                <td>@order.amo_status</td>
+                                                                <td>@order.transaction_type</td>
+                                                                <td>@order.order_type</td>
+                                                                <td>@order.remark</td>
+                                                                <td>@order.order_status</td>
+
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        }
+                                        
+                                    </div>
+                                }
+                            </div>                           
+                        }
+                    </div>
+                </div>
+                
+                
+            }
+        }
+        else
+        {
+            <p>No orders found.</p>
+        }
     </div>
     <div class="card-footer">
         <!-- Footer content goes here -->
@@ -56,12 +128,22 @@
 </div>
 
 @code {
-     List<OrderDetail> orders { get; set; } = new List<OrderDetail>();
-    
+    List<OrderDetail> orders { get; set; } = new List<OrderDetail>();
+    List<OrderStatusItem> orderStatusItems { get; set; } = new List<OrderStatusItem>();
+
     override protected async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
         await RefreshOrders();
+    }
+    async Task ToggleStatus(OrderStatusItem item)
+    {
+        item.IsShown = !item.IsShown;
+    }
+    async Task ToggleOrder(OrderItem item)
+    {
+        item.IsShown = !item.IsShown;
+        ShouldRender();
     }
     async Task RefreshOrders()
     {
@@ -71,5 +153,47 @@
         {
             orders.Add(order);
         }
+        var lstOrderStatus = orders.GroupBy(x => x.order_status)
+                                   .OrderByDescending(x => x.Key)
+                                   .Select(x => new OrderStatusItem 
+                                                { 
+                                                    Status = x.Key, 
+                                                    Count = x.Count(), 
+                                                    data = x, 
+                                                    Datas = x.GroupBy(y=> y.trading_symbol).OrderBy(y=> y.Key).Select(y=> new OrderItem()
+                                                    {
+                                                        Symbol = y.Key,
+                                                        BuyQty = y.Where(z=> z.transaction_type == "BUY").Sum(z=> z.quantity),
+                                                        SellQty = y.Where(z => z.transaction_type == "SELL").Sum(z => z.quantity),
+                                                        BuyPrice = y.Where(z => z.transaction_type == "BUY").Sum(z => z.price),
+                                                        SellPrice = y.Where(z => z.transaction_type == "SELL").Sum(z => z.price),
+                                                    }),
+                                                    IsShown = false 
+                                                });
+        orderStatusItems.Clear();
+        orderStatusItems.AddRange(lstOrderStatus);
     }
+
+    class OrderStatusItem
+    {
+        public string Status { get; set; }
+        public int Count { get; set; }
+        public bool IsShown { get; set; }
+        public IEnumerable<OrderDetail> data { get; set; }  
+        public IEnumerable<OrderItem> Datas{ get; set; }
+    }
+
+    class OrderItem
+    {
+        public string Symbol { get; set; }
+        public int BuyQty { get; set; }
+        public int SellQty { get; set; }
+        public decimal BuyPrice { get; set; }
+        public decimal BuyAvgPrice { get; set; }
+        public decimal SellPrice { get; set; }
+        public decimal SellAvgPrice { get; set; }
+        public IEnumerable<OrderDetail> data { get; set; }
+        public bool IsShown { get; set; }
+    }
+
 }
