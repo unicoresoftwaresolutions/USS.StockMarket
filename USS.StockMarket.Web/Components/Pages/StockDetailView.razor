@@ -71,7 +71,7 @@
     public double BuyAmount { get => BuyPrice * Qty; }
     public double SellAmount { get => SellPrice * Qty; }
     public double Profit { get => Math.Round(SellAmount - BuyAmount,2); }
-    public string order_reference_id { get; set; } = "USS-261211-01";
+    public string order_reference_id { get; set; } = "USS-000000-01";
     protected override async Task OnParametersSetAsync()
     {
         if (SelectedStock != null)
@@ -91,8 +91,31 @@
             {
                 data.quote = quoteNSE;
             }
-
+            await New_order_reference_id();
             Qty = (int)(10000/quoteNSE.last_price );
+        }
+    }
+
+    async Task New_order_reference_id()
+    {
+        var prefix = $"USS-{DateTime.Now:yyMMdd}-";
+        var res = await stockMasterService.OrderList();
+        if (res == null)
+        {
+            order_reference_id = $"{prefix}01";
+        }
+        else
+        {
+            var res1 = res.order_list.Where(x => x.order_reference_id!=null && x.order_reference_id.StartsWith(prefix)).ToList();
+            if (res1.Any())
+            {
+                var maxOrderNumber = res1.Max(x => int.Parse(x.order_reference_id.Substring(prefix.Length)));
+                order_reference_id = $"{prefix}{maxOrderNumber + 1:02}";
+            }
+            else
+            {
+                order_reference_id = $"{prefix}01";
+            }
         }
     }
     async Task BuyStock()
@@ -105,6 +128,26 @@
             transaction_type = "BUY",
             quantity = Qty,
             price = (decimal) BuyPrice,
+            order_type = "LIMIT",
+            product = "MIS",
+            order_reference_id = order_reference_id,
+            validity = "DAY"
+        };
+        // Call the API to create the order
+        var response = await stockMasterService.OrderCreate(orderRequest);
+        // Handle the response as needed
+    }
+
+    async Task SellStock()
+    {
+        var orderRequest = new OrderCreateRequest
+        {
+            segment = "CASH",
+            trading_symbol = SelectedStock.trading_symbol,
+            exchange = "NSE",
+            transaction_type = "SELL",
+            quantity = Qty,
+            price = (decimal)SellPrice,
             order_type = "LIMIT",
             product = "MIS",
             order_reference_id = order_reference_id,

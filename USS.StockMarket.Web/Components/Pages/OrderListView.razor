@@ -14,7 +14,11 @@
                     <th>Symbol</th>
                     <th>Quantity</th>
                     <th>Price</th>
-                    <th>Status</th>
+                    <th>amo_status</th>
+                    <th>transaction_type</th>
+                    <th>order_type</th>
+                    <th>remark</th>
+                    <th>order_status</th>
                 </tr>
             </thead>
             <tbody>
@@ -26,8 +30,13 @@
                             <td>@order.groww_order_id</td>
                             <td>@order.trading_symbol</td>
                             <td>@order.quantity</td>
-                            <td>@order.price</td>
+                            <td>@order.price.ToString("N2")</td>
+                            <td>@order.amo_status</td>
+                            <td>@order.transaction_type</td>
+                            <td>@order.order_type</td>
+                            <td>@order.remark</td>
                             <td>@order.order_status</td>
+                            
                         </tr>
                     }
                 }
