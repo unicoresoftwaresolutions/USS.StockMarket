@@ -4,12 +4,14 @@ namespace USS.StockMarket.Web
     {
         public static void AddServiceDI(this IServiceCollection services)
         {
-            services.AddSingleton<CustomerService>();
+                        services.AddScoped<CustomerService>();
             services.AddScoped<ExchangeService>();
+            services.AddScoped<GrowwAcService>();
             services.AddScoped<InstrumentService>();
+            services.AddScoped<OrderService>();
             services.AddScoped<StockService>();
-            services.AddSingleton<StockDetailService>();
-            services.AddSingleton<StockMasterService>();
+            services.AddScoped<StockDetailService>();
+            services.AddScoped<StockMasterService>();
         }
     }
 }

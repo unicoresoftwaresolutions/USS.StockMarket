@@ -1,0 +1,16 @@
+@page "/Grid/Order"
+@inherits BaseWeb<Order>
+
+@rendermode InteractiveServer
+
+<h3>OrderGrid</h3>
+
+<USS_Grid @bind-Values="Datas" 
+          IsAction="true" 
+          IdVisible="false"
+          OnAdd="@( x => { Add(); })" 
+          OnCancel="@( (BaseGridModel<Order> x) => { Cancel(x); })"
+          OnEdit="@( (BaseGridModel<Order> x) => { Edit(x); })"
+          OnSave="@( (BaseGridModel<Order> x) => { Save(x); })"
+          OnDelete="@( (BaseGridModel<Order> x) => { Delete(x); })"
+          OnDeleteClose="@( ( string x)=>{ OnDeleteClose(x);})" />

@@ -1,0 +1,42 @@
+﻿@page "/GrowwAcView"
+@inject GrowwAcService GrowwAcService
+
+@if(lstGrowwAc == null)
+{
+    <div>
+        <span class="spinner-border spinner-border-sm"></span> loading...
+    </div>
+}
+else
+{
+    <div class="container-fluid mt-4">
+        <div class="row">
+            @foreach (var ac in lstGrowwAc)
+            {
+                <div class="col">
+                    <div class="card">
+                        <div class="card-header">
+                            @ac.EMailId
+                        </div>
+                        <div class="card-body">
+                            @ac.PhoneNo
+                        </div>
+                        <div class="card-footer">
+                            @ac.Id
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    
+}
+
+@code {
+    public List<GrowwAc> lstGrowwAc { get; set; }
+
+    override protected async Task OnInitializedAsync()
+    {
+        lstGrowwAc = await GrowwAcService.AllAsync();
+    }
+}

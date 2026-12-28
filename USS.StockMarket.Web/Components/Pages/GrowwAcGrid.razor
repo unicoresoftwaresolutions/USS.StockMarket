@@ -1,0 +1,16 @@
+@page "/Grid/GrowwAc"
+@inherits BaseWeb<GrowwAc>
+
+@rendermode InteractiveServer
+
+<h3>GrowwAcGrid</h3>
+
+<USS_Grid @bind-Values="Datas" 
+          IsAction="true" 
+          IdVisible="false"
+          OnAdd="@( x => { Add(); })" 
+          OnCancel="@( (BaseGridModel<GrowwAc> x) => { Cancel(x); })"
+          OnEdit="@( (BaseGridModel<GrowwAc> x) => { Edit(x); })"
+          OnSave="@( (BaseGridModel<GrowwAc> x) => { Save(x); })"
+          OnDelete="@( (BaseGridModel<GrowwAc> x) => { Delete(x); })"
+          OnDeleteClose="@( ( string x)=>{ OnDeleteClose(x);})" />

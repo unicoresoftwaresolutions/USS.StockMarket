@@ -19,8 +19,14 @@ namespace USS.StockMarket.ApiService
             services.AddScoped<IExchangeData, ExchangeData>();
             services.AddScoped<IExchangeBusiness, ExchangeBusiness>();
             
+            services.AddScoped<IGrowwAcData, GrowwAcData>();
+            services.AddScoped<IGrowwAcBusiness, GrowwAcBusiness>();
+            
             services.AddScoped<IInstrumentData, InstrumentData>();
             services.AddScoped<IInstrumentBusiness, InstrumentBusiness>();
+            
+            services.AddScoped<IOrderData, OrderData>();
+            services.AddScoped<IOrderBusiness, OrderBusiness>();
             
             services.AddScoped<IStockData, StockData>();
             services.AddScoped<IStockBusiness, StockBusiness>();

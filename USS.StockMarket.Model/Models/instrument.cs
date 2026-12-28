@@ -19,7 +19,7 @@ namespace USS.StockMarket.Model
         public string? underlying_symbol { get; set; }
         public int? underlying_exchange_token { get; set; }
         public DateOnly? expiry_date { get; set; }
-        public double? strike_price { get; set; }
+        public float? strike_price { get; set; }
         public int? lot_size { get; set; }
         public string? tick_size { get; set; }
         public int? freeze_quantity { get; set; }

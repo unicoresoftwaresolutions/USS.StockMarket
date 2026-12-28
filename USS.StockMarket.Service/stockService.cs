@@ -1,7 +1,5 @@
 
-using System.Net.Http.Json;
 using USS.Base.Service;
-using USS.StockMarket.GrowwAppModel;
 using USS.StockMarket.Model;
 
 namespace USS.StockMarket.Service
@@ -13,7 +11,5 @@ namespace USS.StockMarket.Service
         {
             _http = http;
         }
-
-
     }
 }
