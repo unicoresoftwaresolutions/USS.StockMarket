@@ -14,28 +14,28 @@
             {
                 <div class="card" @key="oStatus">
                     <div class="card-header" @onclick="() => ToggleStatus(oStatus)">
-                        @oStatus.Status <span class="badge bg-primary">@oStatus.Count</span>
+                        @oStatus.Status <span class="badge bg-primary">@(orderItems.Count(x => x.OrderStatus == oStatus.Status))</span>
                     </div>
                     <div class="card-body">
                         @if (oStatus.IsShown)
                         {
                             <div class="container-fluid">
                                 <div class="row bg-primary text-white">
-                                    <div class="col-3">
+                                    <div class="col-3 border">
                                         Symbol
                                     </div>
                                     <div class="col-9">
                                         <div class="row">
-                                            <div class="col text-end">
+                                            <div class="col text-end border ">
                                                 Buy Price
                                             </div>
-                                            <div class="col text-end">
+                                            <div class="col text-end border">
                                                 Sell Price
                                             </div>
-                                            <div class="col text-end">
+                                            <div class="col text-end border">
                                                 Buy Qty
                                             </div>
-                                            <div class="col text-end">
+                                            <div class="col text-end border">
                                                 Sell Qty
                                             </div>
                                         </div>
@@ -48,21 +48,21 @@
                                     var sellAvgPrice = (og.SellQty == 0) ? 0 : og.SellPrice / og.SellQty;
 
                                     <div @key="og" class="row" @onclick="@( () => ToggleOrder(og))">
-                                        <div class="col-3">
+                                        <div class="col-3 border">
                                             @og.Symbol
                                         </div>
                                         <div class="col-9">
                                             <div class="row">
-                                                <div class="col text-end">
+                                                <div class="col text-end border">
                                                     @buyAvgPrice.ToString("N2")
                                                 </div>
-                                                <div class="col text-end">
+                                                <div class="col text-end border">
                                                     @sellAvgPrice.ToString("N2")
                                                 </div>
-                                                <div class="col text-end">
+                                                <div class="col text-end border">
                                                     @og.BuyQty
                                                 </div>
-                                                <div class="col text-end">
+                                                <div class="col text-end border">
                                                     @og.SellQty
                                                 </div>
                                             </div>
