@@ -1,5 +1,6 @@
 ﻿@page "/orders"
 @using USS.StockMarket.GrowwAppModel
+@using USS.StockMarket.Web.ViewModels
 @rendermode InteractiveServer
 @inject StockMasterService stockMasterService
 
@@ -185,28 +186,6 @@
                                                });
             orderItems.AddRange(groupedOrders);
         }
-    }
-
-    class OrderStatusItem
-    {
-        public string Status { get; set; }
-        public int Count { get; set; }
-        public bool IsShown { get; set; }
-        public IEnumerable<OrderDetail> data { get; set; }  
-    }
-
-    class OrderItem
-    {
-        public string Symbol { get; set; }
-        public int BuyQty { get; set; }
-        public int SellQty { get; set; }
-        public decimal BuyPrice { get; set; }
-        public decimal BuyAvgPrice { get; set; }
-        public decimal SellPrice { get; set; }
-        public decimal SellAvgPrice { get; set; }
-        public IEnumerable<OrderDetail> data { get; set; }
-        public string OrderStatus { get; set; }
-        public bool IsShown { get; set; }
     }
 
 }
