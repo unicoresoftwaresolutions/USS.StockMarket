@@ -1,4 +1,5 @@
 ﻿@page "/GrowwAcView"
+@using USS.StockMarket.GrowwAppModel
 @inject GrowwAcService GrowwAcService
 
 @if(lstGrowwAc == null)
@@ -9,20 +10,42 @@
 }
 else
 {
-    <div class="container-fluid mt-4">
-        <div class="row">
+    <div class="container-fluid mt-4" style="height: 600px">
+        <div class="row h-100" >
             @foreach (var ac in lstGrowwAc)
             {
-                <div class="col">
-                    <div class="card">
-                        <div class="card-header">
+                var acDetail = GrowwAcDetails[ac.Id];
+               
+
+                <div class="col h-100">
+                    <div class="card h-100">
+                        <div class="card-header text-bg-primary">
                             @ac.EMailId
                         </div>
-                        <div class="card-body">
-                            @ac.PhoneNo
+                        <div class="card-body h-100">
+                            @foreach (var order in acDetail.orderList.GroupBy(x=> x.trading_symbol))
+                            {
+                                <div class="card mb-2">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <div>Order Id : @order.Key</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            
                         </div>
                         <div class="card-footer">
-                            @ac.Id
+                            <div class="clearfix">
+                                <div class="float-start">
+                                    Open Balance : <span class="text-primary"> @acDetail.userMargin.clear_cash.ToString("N2") </span>
+                                </div>
+                                <div class="float-end">
+                                    Available Balance : <span class="text-primary"> @acDetail.userMargin.equity_margin_details.mis_balance_available.ToString("N2") </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -34,9 +57,24 @@ else
 
 @code {
     public List<GrowwAc> lstGrowwAc { get; set; }
+    Dictionary<Guid, GrowwAcDetail> GrowwAcDetails = new Dictionary<Guid, GrowwAcDetail>();
 
     override protected async Task OnInitializedAsync()
     {
         lstGrowwAc = await GrowwAcService.AllAsync();
+        foreach (var ac in lstGrowwAc)
+        {
+            GrowwAcDetail growwAcDetail = new GrowwAcDetail();
+
+            var userMargin = await GrowwAcService.GetUserMargin(ac.Id);
+            var orderList = await GrowwAcService.GetOrderList(ac.Id);
+            GrowwAcDetails.Add(ac.Id, new GrowwAcDetail(){ userMargin=userMargin, orderList=orderList.order_list });
+        }
+    }
+
+    class GrowwAcDetail
+    {
+        public UserMargin userMargin { get; set; }
+        public List<OrderDetail> orderList { get; set; }
     }
 }

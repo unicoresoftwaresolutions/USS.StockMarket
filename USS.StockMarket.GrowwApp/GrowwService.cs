@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using System.Text;
 using USS.StockMarket.GrowwAppModel;
 
@@ -11,6 +12,17 @@ namespace USS.StockMarket.GrowwApp
         public GrowwService(GrowwHTTPClient client)
         {
             this.client = client;
+        }
+
+        public GrowwService(String ATKey)
+        {
+            HttpClient client = new HttpClient();
+            client.BaseAddress = new("https://api.groww.in/v1/");
+            client.DefaultRequestHeaders.Accept.Clear();
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            client.DefaultRequestHeaders.Add("Authorization", $" Bearer {ATKey}");
+            client.DefaultRequestHeaders.Add("X-API-VERSION", "1.0");
+            this.client = new GrowwHTTPClient(client);
         }
         public async Task<UserDetail> GetDetail()
         {

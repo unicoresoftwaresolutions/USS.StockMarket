@@ -10,6 +10,10 @@
     <PackageReference Include="UnicoreSoftwareSolutions.Base.Model" Version="*" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\USS.StockMarket.GrowwAppModel\USS.StockMarket.GrowwAppModel.csproj" />
+  </ItemGroup>
+
 
 
 </Project>
