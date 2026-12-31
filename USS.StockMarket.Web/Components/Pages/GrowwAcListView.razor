@@ -2,7 +2,14 @@
 <div class="card mt-3">
     <div class="card-header">
         <div class="row">
-            <div class="col">Groww AC</div>
+            <div class="col">
+                Groww AC
+                @if (SelectedAc != null)
+                {
+                    <span class="text-success">@SelectedAc.EMailId</span>
+                }
+            </div>
+            <div class="col">EMail-Id</div>
             <div class="col">Phone No</div>
         </div>
     </div>
@@ -10,15 +17,49 @@
         @foreach (var ac in lstGrowwAc)
         {
             <div class="row">
-                <div class="col border">@ac.Code</div>
+                <div class="col border">
+                    @ac.Code
+                    <button class="btn btn-sm btn-primary" @onclick="@( ()=> Login(ac))">Login</button>
+                </div>
+                <div class="col border">@ac.EMailId</div>
                 <div class="col border">@ac.PhoneNo</div>
             </div>
         }
     </div>
     
 </div>
+
+<Modal @bind-Open="IsLoginShow" Close="@( (string x)=> LoginAction(x) )" >
+    <form method="dialog">
+        <div class="my-3">
+            <label class="form-label">Token</label>
+            <InputTextArea @bind-Value="Token" />
+        </div>
+        <menu>
+            <button value="Login" class="btn btn-primary">Login</button>
+            <button value="cancel" class="btn btn-danger">Cancel</button>
+        </menu>
+    </form>
+</Modal>
 @code {
 
     [Parameter]
     public List<GrowwAc> lstGrowwAc { get; set; }
+    public GrowwAc SelectedAc { get; set; }
+    public bool IsLoginShow { get; set; }
+    public string Token { get; set; }
+
+    async Task Login(GrowwAc ac)
+    {
+        SelectedAc = ac;
+        IsLoginShow = true;
+    }
+    async Task LoginAction(string ActionName)
+    {
+        IsLoginShow = false;
+        if (ActionName == "Login")
+        {
+            
+        }
+    }
 }
