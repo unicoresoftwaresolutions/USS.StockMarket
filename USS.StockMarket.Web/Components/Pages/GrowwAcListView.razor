@@ -1,0 +1,24 @@
+﻿@using USS.StockMarket.Web.ViewModels
+<div class="card mt-3">
+    <div class="card-header">
+        <div class="row">
+            <div class="col">Groww AC</div>
+            <div class="col">Phone No</div>
+        </div>
+    </div>
+    <div class="card-body py-0">
+        @foreach (var ac in lstGrowwAc)
+        {
+            <div class="row">
+                <div class="col border">@ac.Code</div>
+                <div class="col border">@ac.PhoneNo</div>
+            </div>
+        }
+    </div>
+    
+</div>
+@code {
+
+    [Parameter]
+    public List<GrowwAc> lstGrowwAc { get; set; }
+}
