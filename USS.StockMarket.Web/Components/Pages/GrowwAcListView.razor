@@ -1,4 +1,5 @@
 ﻿@using USS.StockMarket.Web.ViewModels
+@inject GrowwAcService GrowwAcService
 <div class="card mt-3">
     <div class="card-header">
         <div class="row">
@@ -6,7 +7,7 @@
                 Groww AC
                 @if (SelectedAc != null)
                 {
-                    <span class="text-success">@SelectedAc.EMailId</span>
+                   
                 }
             </div>
             <div class="col">EMail-Id</div>
@@ -19,7 +20,10 @@
             <div class="row">
                 <div class="col border">
                     @ac.Code
-                    <button class="btn btn-sm btn-primary" @onclick="@( ()=> Login(ac))">Login</button>
+                    @if (ac.ExpireAt < DateTime.Now)
+                    {
+                        <button class="btn btn-sm btn-primary" @onclick="@( ()=> Login(ac))">Login</button>
+                    }
                 </div>
                 <div class="col border">@ac.EMailId</div>
                 <div class="col border">@ac.PhoneNo</div>
@@ -30,15 +34,31 @@
 </div>
 
 <Modal @bind-Open="IsLoginShow" Close="@( (string x)=> LoginAction(x) )" >
-    <form method="dialog">
-        <div class="my-3">
-            <label class="form-label">Token</label>
-            <InputTextArea @bind-Value="Token" />
+    <form method="dialog" style="width: 500px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="text-success">@SelectedAc?.EMailId</span>
         </div>
-        <menu>
-            <button value="Login" class="btn btn-primary">Login</button>
-            <button value="cancel" class="btn btn-danger">Cancel</button>
-        </menu>
+        <div class="card-body">
+            
+                <div class="my-3">
+                    <label class="form-label">Token</label>
+                    <InputTextArea @bind-Value="Token" class="form-control" />
+                </div>
+                <div class="my-3">
+                    <label class="form-label">Expire At</label>
+                    <input type="datetime-local" @bind-value=@ExpireAt class="form-control" aria-label="Name" />
+
+                </div>
+               
+        </div>
+        <div class="card-footer">
+             <menu>
+                    <button value="Login" class="btn btn-primary">Login</button>
+                    <button value="cancel" class="btn btn-danger">Cancel</button>
+              </menu>
+        </div>
+    </div>
     </form>
 </Modal>
 @code {
@@ -48,18 +68,22 @@
     public GrowwAc SelectedAc { get; set; }
     public bool IsLoginShow { get; set; }
     public string Token { get; set; }
-
+    public DateTime ExpireAt { get; set; }
     async Task Login(GrowwAc ac)
     {
         SelectedAc = ac;
         IsLoginShow = true;
+        Token = string.Empty;
+        ExpireAt = SelectedAc.ExpireAt;
     }
     async Task LoginAction(string ActionName)
     {
         IsLoginShow = false;
         if (ActionName == "Login")
         {
-            
+            SelectedAc.ATKey = Token;
+            SelectedAc.ExpireAt = ExpireAt;
+            await GrowwAcService.UpdateAsync(SelectedAc);
         }
     }
 }
